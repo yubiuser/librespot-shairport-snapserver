@@ -16,7 +16,7 @@ RUN apk add --no-cache \
 # Clone librespot and checkout the latest commit
 RUN git clone https://github.com/librespot-org/librespot.git \
    && cd librespot \
-   && git checkout 1f25ceb0281076491684bad03cbe2913f0723dd6
+   && git checkout 15e02e86c72d96dd39d548e3749f00abe39ffdde
 WORKDIR /librespot
 
 # Setup rust toolchain
@@ -199,7 +199,7 @@ RUN apk add --no-cache \
 
 RUN git clone https://github.com/snapcast/snapcast.git /snapcast \
     && cd snapcast \
-    && git checkout ee0f896cd02c474bf18c6cd9f10b0b7c8b6dd009
+    && git checkout c7cba4e10e02f165ad4d45dc9b2d379cf0e46264
 WORKDIR /snapcast
 RUN cmake -S . -B build \
     -DBUILD_CLIENT=OFF \
@@ -217,7 +217,7 @@ RUN mkdir /snapserver-libs \
 ### SNAPWEB ###
 RUN git clone https://github.com/badaix/snapweb.git
 WORKDIR /snapweb
-RUN git checkout 9acee022e41da4974ad5f001e61f185dbad76917
+RUN git checkout 7ee9d8872405ad73fcfc8c98a2c38c4a7b19aad3
 ENV GENERATE_SOURCEMAP="false"
 RUN npm install -g npm@latest \
     && npm install \
@@ -275,7 +275,7 @@ WORKDIR /
 ### SPS ###
 RUN git clone https://github.com/mikebrady/shairport-sync.git /shairport\
     && cd /shairport \
-    && git checkout 6d290e9b449c98fe5d8862736680b248c5319948
+    && git checkout f994960c9f74b3e3aaa8b0000b91ec2a5f0fa946
 WORKDIR /shairport/build
 RUN autoreconf -i ../ \
     && ../configure --sysconfdir=/etc \
