@@ -199,7 +199,7 @@ RUN apk add --no-cache \
 
 RUN git clone https://github.com/snapcast/snapcast.git /snapcast \
     && cd snapcast \
-    && git checkout c7cba4e10e02f165ad4d45dc9b2d379cf0e46264
+    && git checkout 8425cd33efe14e5d38812b0426f683663f021d13
 WORKDIR /snapcast
 RUN cmake -S . -B build \
     -DBUILD_CLIENT=OFF \
@@ -275,7 +275,7 @@ WORKDIR /
 ### SPS ###
 RUN git clone https://github.com/mikebrady/shairport-sync.git /shairport\
     && cd /shairport \
-    && git checkout f994960c9f74b3e3aaa8b0000b91ec2a5f0fa946
+    && git checkout 8098bca1933bd241b818dc7fc9078ace424a2472
 WORKDIR /shairport/build
 RUN autoreconf -i ../ \
     && ../configure --sysconfdir=/etc \
